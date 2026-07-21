@@ -5,14 +5,13 @@ import java.util.HashSet;
 import java.util.Map;
 
 public class Graph {
-    // Оптимізовано: використовуємо конкретні класи для уникнення dynamic dispatch
     private final HashMap<Integer, HashSet<Integer>> adjacencyList;
 
     public Graph() {
         this.adjacencyList = new HashMap<>();
     }
 
-    // а. Метод додавання вершини з перевикористанням hasVertex()
+    // Adding a vertex method with reuse of hasVertex()
     public void addVertex(int vertex) {
         if (!hasVertex(vertex)) {
             adjacencyList.put(vertex, new HashSet<>());
@@ -22,7 +21,7 @@ public class Graph {
         }
     }
 
-    // b. Метод додавання ребра
+    // Edge addition method
     public void addEdge(int source, int destination) {
         if (!hasVertex(source)) addVertex(source);
         if (!hasVertex(destination)) addVertex(destination);
@@ -32,7 +31,7 @@ public class Graph {
         System.out.println("Ребро між " + source + " та " + destination + " додано.");
     }
 
-    // c. Метод видалення вершини
+    // Vertex deletion method
     public void removeVertex(int vertex) {
         if (!hasVertex(vertex)) {
             System.out.println("Вершину " + vertex + " не знайдено для видалення.");
@@ -45,7 +44,7 @@ public class Graph {
         System.out.println("Вершину " + vertex + " та всі її ребра видалено.");
     }
 
-    // d. Метод видалення ребра
+    // Rib removal method
     public void removeEdge(int source, int destination) {
         if (hasEdge(source, destination)) {
             adjacencyList.get(source).remove(destination);
@@ -56,12 +55,12 @@ public class Graph {
         }
     }
 
-    // e. Метод перевірки існування вершини
+    // Method for checking the existence of a vertex
     public boolean hasVertex(int vertex) {
         return adjacencyList.containsKey(vertex);
     }
 
-    // f. Метод перевірки існування ребра
+    // Method for checking the existence of an edge
     public boolean hasEdge(int source, int destination) {
         return hasVertex(source) && adjacencyList.get(source).contains(destination);
     }
